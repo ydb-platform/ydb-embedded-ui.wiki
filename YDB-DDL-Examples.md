@@ -19,3 +19,13 @@ WITH (
 ```(sql)
 ALTER TABLE `my_table` ADD INDEX `name_index` GLOBAL ON (`name`);
 ```
+
+
+### Create Changefeed (CDC Stream)
+[docs](https://ydb.tech/docs/yql/reference/syntax/alter_table#changefeed)
+```(sql)
+ALTER TABLE `my-table` ADD CHANGEFEED `my_cdc` WITH (
+    FORMAT = 'JSON',
+    MODE = 'UPDATES'
+);
+```
