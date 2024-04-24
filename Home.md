@@ -1,1 +1,1 @@
-Welcome to the ydb-embedded-ui wiki!
+True home is [here](YDB-Embedded-UI-Project-Wiki)
