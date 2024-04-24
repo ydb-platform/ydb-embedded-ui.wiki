@@ -12,3 +12,10 @@ WITH (
   AUTO_PARTITIONING_MIN_PARTITIONS_COUNT = 10
 );
 ```
+
+### Add Secondary Index 
+[docs](https://ydb.tech/docs/yql/reference/syntax/alter_table#secondary-index)
+
+```(sql)
+ALTER TABLE `my_table` ADD INDEX `name_index` GLOBAL ON (`name`);
+```
