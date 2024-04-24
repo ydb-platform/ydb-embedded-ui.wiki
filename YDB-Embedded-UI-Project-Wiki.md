@@ -12,4 +12,4 @@ You can read about YDB Embedded UI in the [README.MD](https://github.com/ydb-pla
 
 ### Howtos
 
-1. [DDL Examples](ddl-examples)
+1. [DDL Examples](YDB-DDL-Examples)
