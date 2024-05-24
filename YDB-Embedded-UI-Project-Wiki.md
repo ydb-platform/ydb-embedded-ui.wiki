@@ -8,7 +8,7 @@ You can read about YDB Embedded UI in the [README.MD](https://github.com/ydb-pla
 
 * Brief description of [working process](Working-Process) we use.
 * Release notes are in [releases section](https://github.com/ydb-platform/ydb-embedded-ui/releases).
-* [Roadmap draft](https://github.com/ydb-platform/ydb-rfc/blob/main/roadmaps/ydb-embedded-ui/ui-roadmap.md)
+* [Roadmap draft](https://github.com/ydb-platform/ydb-rfc/blob/main/roadmaps/ydb-embedded-ui/index.md)
 
 ### Howtos
 
