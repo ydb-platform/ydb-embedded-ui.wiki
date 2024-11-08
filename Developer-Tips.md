@@ -5,7 +5,7 @@ localStorage.enable_tracing_for_all_requests = "true"
 ```
 It will add `X-Want-Trace: 1` header to all requests. Tracing data will be in `Traceresponse` response header
 
-### _Making a hotfix (draft)_
+### Making a hotfix version
 Instruction if you don't want to merge common release from the main branch, but want to make a hotfix to a current tag. 
 
 Possible scenario: you have a big release with many changes in the main branch, but you want to make a new tag and npm package with some little fix.
