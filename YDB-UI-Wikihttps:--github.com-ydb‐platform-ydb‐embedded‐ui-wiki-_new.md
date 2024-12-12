@@ -13,3 +13,7 @@ You can read about YDB Embedded UI in the [README.MD](https://github.com/ydb-pla
 ### Howtos
 
 1. [DDL Examples](YDB-DDL-Examples)
+
+### Use-cases
+
+* Use-case by role
