@@ -23,6 +23,7 @@ This wiki enumerates use-cases for every role. Use-cases appear on the list in t
    * Go to database monitoring chart
    * Choose database
 3. Browse database scheme
+
    ✓ View schema as a tree ✓ Covered by tests/suites/tenant/summary/objectSummary.test.ts:
 "Open Preview icon appears on hover for 'dv_slots' tree item"
 
@@ -43,6 +44,7 @@ This wiki enumerates use-cases for every role. Use-cases appear on the list in t
    * Refresh schema tree
    * Collapse/Expand panels
 4. Edit and Run Queries
+
    ✓ Type and Run a query  Covered by tests/suites/tenant/queryEditor/queryEditor.test.ts:
 "Run button executes YQL script"
 "Run button executes Scan"
