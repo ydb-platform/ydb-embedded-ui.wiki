@@ -34,3 +34,33 @@ git checkout -b hotfix/v6.30.0
 ```
 5. Push branch to origin. Release PR will be created automatically
 6. Merge release PR, new tag and npm package version will be created
+
+### Refresh Embedded UI inside ydb
+
+Workflow: https://github.com/ydb-platform/ydb/blob/main/.github/workflows/embedded_ui_refresh.yaml
+
+1. Go to [ydb-platform/ydb](https://github.com/ydb-platform/ydb)
+2. Go to Actions tab
+3. Select `Embedded UI Refresh` workflow
+4. Click run workflow button
+5. Fill ydb branch and UI release tag
+6. Run workflow, it will create update PR
+7. Request review from `ui-backend` team
+8. Merge PR when it is approved
+
+⚠️ Workflow works only with one branch at a time, if you want to update UI in several ydb branches, run workflow for another branch only after update PR is merged.
+
+### Check UI version inside YDB
+
+If you have running ydb, you can check version in Embedded UI in Settings -> About
+
+<img width="838" alt="Screenshot 2024-12-20 at 15 37 22" src="https://github.com/user-attachments/assets/abfe1b5e-5ce7-4445-a5a7-d360b7fc0dc9" />
+
+To check UI version inside some ydb tag without running ydb, look at the last UI update commit.
+
+1. Go to https://github.com/ydb-platform/ydb/tree/main/ydb/core/viewer/monitoring
+2. Select ydb release branch
+3. Check UI version in the last update commit, it will be named in format `build: refresh Embedded UI (vN.N.N)`
+
+<img width="1335" alt="Screenshot 2024-12-20 at 15 34 25" src="https://github.com/user-attachments/assets/665937d9-987b-4700-bf1d-d9331c379bdd" />
+
