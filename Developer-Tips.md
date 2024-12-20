@@ -35,7 +35,7 @@ git checkout -b hotfix/v6.30.0
 5. Push branch to origin. Release PR will be created automatically
 6. Merge release PR, new tag and npm package version will be created
 
-### Refresh Embedded UI inside ydb
+### Refresh Embedded UI inside YDB
 
 Workflow: https://github.com/ydb-platform/ydb/blob/main/.github/workflows/embedded_ui_refresh.yaml
 
