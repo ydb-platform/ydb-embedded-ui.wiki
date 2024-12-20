@@ -40,13 +40,12 @@ git checkout -b hotfix/v6.30.0
 Workflow: https://github.com/ydb-platform/ydb/blob/main/.github/workflows/embedded_ui_refresh.yaml
 
 1. Go to [ydb-platform/ydb](https://github.com/ydb-platform/ydb)
-2. Go to Actions tab
-3. Select `Embedded UI Refresh` workflow
-4. Click run workflow button
-5. Fill ydb branch and UI release tag
-6. Run workflow, it will create update PR
-7. Request review from `ui-backend` team
-8. Merge PR when it is approved
+2. Go to Actions tab and select `Embedded UI Refresh` [workflow](https://github.com/ydb-platform/ydb/actions/workflows/embedded_ui_refresh.yaml)
+3. Click run workflow button
+4. Fill ydb branch and UI release tag
+5. Run workflow, it will create update PR
+6. Request review from `ui-backend` team
+7. Merge PR when it is approved
 
 ⚠️ Workflow works only with one branch at a time, if you want to update UI in several ydb branches, run workflow for another branch only after update PR is merged.
 
