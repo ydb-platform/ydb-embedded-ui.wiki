@@ -34,7 +34,7 @@ This wiki enumerates use-cases for every role. Use-cases appear on the list in t
 "Preview table is still present after settings dialog was opened"
 
    * View schema object ACL
-   * Create schema object from three buttons menu ✓ Covered by tests/suites/tenant/summary/objectSummary.test.ts:
+   * Create schema object from three buttons menu ✅ Covered by tests/suites/tenant/summary/objectSummary.test.ts:
 "Actions dropdown menu opens and contains expected items"
 "Can click menu items in actions dropdown"
 
@@ -44,7 +44,7 @@ This wiki enumerates use-cases for every role. Use-cases appear on the list in t
    * Collapse/Expand panels
 4. Edit and Run Queries
 
-   * Type and Run a query  Covered by tests/suites/tenant/queryEditor/queryEditor.test.ts:
+   * Type and Run a query ✅ Covered by tests/suites/tenant/queryEditor/queryEditor.test.ts:
 "Run button executes YQL script"
 "Run button executes Scan"
    * Autocomplete based on grammar
