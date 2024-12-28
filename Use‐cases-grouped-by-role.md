@@ -27,11 +27,11 @@ This wiki enumerates use-cases for every role. Use-cases appear on the list in t
 
    * View schema object details in schema browser ✅
    * Preview schema object data ✅
-   * View schema object ACL
+   * View schema object ACL ✅
    * Create schema object from three buttons menu ✅
-   * Copy path
-   * Create directory
-   * Refresh schema tree
+   * Copy path ✅
+   * Create directory ✅
+   * Refresh schema tree ✅
    * Collapse/Expand panels
 4. Edit and Run Queries
 
