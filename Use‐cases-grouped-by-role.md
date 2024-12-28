@@ -41,7 +41,7 @@ This wiki enumerates use-cases for every role. Use-cases appear on the list in t
    * Highlight syntax of a query
    * Tune query execution preferences ✅
    * Run selected part of the query
-   * Run query from templates
+   * Run query from templates ✅
    * Copy results to the clipboard
    * View query history ✅
    * Run query from history 
