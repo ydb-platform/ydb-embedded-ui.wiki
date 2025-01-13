@@ -32,7 +32,7 @@ This wiki enumerates use-cases for every role. Use-cases appear on the list in t
    * Copy path ✅
    * Create directory ✅
    * Refresh schema tree ✅
-   * Collapse/Expand panels
+   * Collapse/Expand panels ✅
 4. Edit and Run Queries
 
    * Type and Run a query ✅
@@ -40,21 +40,21 @@ This wiki enumerates use-cases for every role. Use-cases appear on the list in t
    * Autocomplete based on schema
    * Highlight syntax of a query
    * Tune query execution preferences ✅
-   * Run selected part of the query
+   * Run selected part of the query ✅
    * Run query from templates ✅
-   * Copy results to the clipboard
+   * Copy results to the clipboard ✅
    * View query history ✅
-   * Run query from history 
-   * Search history query
-   * Expand results tab
+   * Run query from history ✅
+   * Search history query ✅
+   * Expand results tab ✅
    * View Trace of a Query in External Tracing
 5. View Query Execution Plan
    * View Query Plan and statistics ✅
    * View simplified query plan ✅
 6. Run saved query
-   * View list of saved queries
-   * Open saved query in the Editor
-   * Save a query from the Editor
+   * View list of saved queries ✅
+   * Open saved query in the Editor ✅
+   * Save a query from the Editor ✅
 
 ## Cluster or database administrator
 
