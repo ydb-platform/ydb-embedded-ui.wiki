@@ -12,7 +12,6 @@ npm install ydb-embedded-ui
 import ReactDOM from 'react-dom/client';
 import {SingleClusterApp as App, ErrorBoundary, configureStore} from 'ydb-embedded-ui';
 
-import '@gravity-ui/uikit/styles/styles.scss';
 import 'ydb-embedded-ui/dist/styles/index.scss';
 
 const {store, history} = configureStore({singleClusterMode: true});
