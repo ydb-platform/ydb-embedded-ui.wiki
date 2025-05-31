@@ -1,3 +1,12 @@
+## UX Design
+
+When it is required to create UI designs, an issue is created in [YDB UI](https://github.com/ydb-platform/ydb-embedded-ui/issues) repo. Issues is labeled with [area/design](https://github.com/ydb-platform/ydb-embedded-ui/issues?q=is%3Aissue%20state%3Aopen%20label%3Aarea%2Fdesign) label.
+
+Design issues are assigned to an iteration in YDB UI project and are discussed during regular daily meetings. 
+When prototypes are agreed to be good and the design effort is considered to be over, main design issue is moved to `Done` column in YDB UI project and linked with issues for development, assigned to YDB UI project.
+
+## Development
+
 ### Roadmap planning
 
 Once a quarter we have a whole roadmap review session with ydb team. Frequently as a result of this meeting we alter [public roadmap](https://github.com/ydb-platform/ydb-embedded-ui/blob/main/ROADMAP.md).
