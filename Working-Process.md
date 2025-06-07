@@ -38,9 +38,13 @@ Every day team has a half-hour sync similar to daily scrum or stand-up meeting.
 
 ### Issue estimation
 
-Team uses story points for estimation.
+Team uses t-shirts for estimation.
 
-* 1 sp – The minimal change that requires neither development nor test revisions. For example, updating text, refreshing an image, or removing unnecessary code.
-* 2 sp – The smallest development task. This estimate is assigned to clear tasks that involve modifying one component and its tests.
-* 3 sp – A complex development task that may involve modifications in multiple components or in the logic of backend interactions. Typically, it's possible to complete two such tasks in half sprint.
-* 5 sp – An unclear task that obviously hides some complexities; it is not clear at the beginning how to proceed. Usually, it's not possible to complete such a task within half sprint.
+* [size/s](https://github.com/ydb-platform/ydb-embedded-ui/issues?q=is%3Aissue%20state%3Aopen%20label%3Asize%2Fs) – The minimal change that requires neither development nor test revisions. For example, updating text, refreshing an image, or removing unnecessary code.
+* [size/m](https://github.com/ydb-platform/ydb-embedded-ui/issues?q=is%3Aissue%20state%3Aopen%20label%3Asize%2Fm) – The smallest development task. This estimate is assigned to clear tasks that involve modifying one component and its tests. Definitely merged and deployed in one sprint. It's supposed that two such tasks are doable by one developer in a sprint.
+* [size/l](https://github.com/ydb-platform/ydb-embedded-ui/issues?q=is%3Aissue%20state%3Aopen%20label%3Asize%2Fl) – A complex development task that may involve modifications in multiple components or in the logic of backend interactions. Typically, it's possible to complete 1 such task in a sprint.
+* [size/xl](https://github.com/ydb-platform/ydb-embedded-ui/issues?q=is%3Aissue%20state%3Aopen%20label%3Asize%2Fxl) – An unclear task that obviously hides some complexities; it is not clear at the beginning how to proceed. Usually, it's not possible to complete such a task within a sprint.
+
+### Epic estimation
+
+We use RICE for [roadmap estimation](roadmap-estimation)
