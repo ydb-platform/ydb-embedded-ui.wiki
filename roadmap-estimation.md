@@ -1,6 +1,6 @@
 ### General
 
-We use [RICE]() for estimation.
+We use [RICE](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/) for estimation.
 
 Reach – how many users will be affected by the feature in a given time period.
 Impact – how feature improves user workflow: time saved, errors reduced.
