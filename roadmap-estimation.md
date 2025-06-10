@@ -103,4 +103,7 @@ On calculation step labels are converted into number of days required:
 
 RICE score is calculated for each feature and then features are sorted in descending order by the score. Top features are supposed to bring the most value for the cheapest effort.
 
-RICE = (Reach X Impact X Confident) / Effort
+### RICE Score Calculation
+
+```math
+\text{RICE} = \frac{\text{Reach} \times \text{Impact} \times \text{Confidence}}{\text{Effort}}
