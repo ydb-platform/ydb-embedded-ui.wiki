@@ -104,30 +104,6 @@ const mySettings = produce(settings, (draft) => {
 root.render(<App store={store} history={history} settings={mySettings} />);
 ```
 
-### Define functions to get monitoring links
-
-```js
-import type {GetMonitoringClusterLink, GetMonitoringLink} from 'ydb-embedded-ui';
-import {MultiClusterApp as App} from 'ydb-embedded-ui';
-
-export const getMonitoringLinkExtended: GetMonitoringLink = (params) => {
-    // do some stuff
-};
-
-export const getMonitoringClusterLinkExtended: GetMonitoringClusterLink = (monitoring) => {
-    // do some stuff
-};
-
-root.render(
-    <App
-        store={store}
-        history={history}
-        getMonitoringClusterLink={getMonitoringClusterLinkExtended}
-        getMonitoringLink={getMonitoringLinkExtended}
-    />,
-);
-```
-
 ### Modify api
 
 ```js
@@ -146,4 +122,33 @@ class MyApi extends YdbEmbeddedAPI {
 const {store, history} = configureStore({api: new MyApi()});
 
 root.render(<App store={store} history={history} />);
+```
+
+### Configure app in `uiFactory`
+
+You can pass a list of functions to `uiFactory`. Some of them add completely new features (e.g. `onCreateDB`). Other have some default values, that can be overrided (e.g. `getMonitoringLink`)
+
+```js
+import {MultiClusterApp as App, configureUIFactory} from 'ydb-embedded-ui';
+
+configureUIFactory({
+    onCreateDB: getCreateDBDialog,
+    onEditDB: getEditDBDialog,
+    onDeleteDB: getDeleteDBDialog,
+
+    onAddCluster: getAddClusterDialog,
+    onEditCluster: getEditClusterDialog,
+    onDeleteCluster: getDeleteClusterDialog,
+
+    getLogsLink: getLogsLink,
+    getMonitoringLink: getMonitoringLinkExtended,
+    getMonitoringClusterLink: getMonitoringClusterLinkExtended,
+});
+
+root.render(
+    <App
+        store={store}
+        history={history}
+    />,
+);
 ```
