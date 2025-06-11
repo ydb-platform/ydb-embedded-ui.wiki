@@ -30,23 +30,23 @@ We have different tickets:
 2. Estimate sounds like:
 	1. "Faked save query results button was clicked by 100 unique users this month, so we guess reach = 100 app developers per month"
 	2. "We see 200 cluster admin sessions daily, we guess this health check will be seen by all of them, so reach is 200 users per day"
-3. I propose we add one more parameter to our project – reach, number. And estimate it.
+3. I propose we consider every feature with medium reach by default and use `reach:high` label for features that are used in the most of user sessions. We use `reach:low` label for features that are going to be used by less than 5 users a week.
+4. Start with one label - `reach:low`.
 
 ### Impact
 
 1. Might be measured as how feature will change affected users experience. Not by quantity but by quality. This "wow!" xeno often speaks about or evict button that helps oncall people to avoid cli usage.
-2. Let's measure it as ❤️, high, low or medium:
-	1. ❤️ – used for faking the impact. Important customer has asked. Or it's like adding AI assistant that does the work.
-	2. High – will change the life, users who use this will like to tweet about it. Changes the way people were working. Like disk eviction or top queries from different tables. 
+2. Let's measure it as high, low or medium:
+	1. High – will change the life, users who use this will like to tweet about it. Changes the way people were working. Like disk eviction or top queries from different tables. 
 		1. Increases uptime, prevents outages or dataloss
-	3. Medium – people will like it like query settings dialog
+	2. Medium – people will like it like query settings dialog
 		1. Saves admin hours, automates mundane tasks
 		2. e.g. Manage column width
-	4. Low – almost nothing will change, people who use it won't see
+	3. Low – almost nothing will change, people who use it won't see
                 - e.g. immediate column choice application
-3. Technically using labels on issues is proposed. We can reuse `prio:*` family. Or add new `rice:impact:❤️`, `rice:impact:high` etc.
-4. On calculation step labels could be converted into numbers on a scale from `.25` for low to `5` for ❤️ 
-5. Question: Is impact used to prioritize features that will help getting money?
+3. Technically using labels on issues is proposed. We can new `impact:*`.
+4. On calculation step labels could be converted into numbers: `impact:high` - 3, `impact:medium` - 1.375, `impact:low` - .5
+5. If Question: Is impact used to prioritize features that will help getting money?
 
 ### Confidence
 
@@ -58,38 +58,37 @@ We can use `sure`, `high`, `medium` and `low` labels with the following meaning:
 
 Technically labels are proposed: `rice:conf:high` etc. On calculation step they are converted to 100,75,50,25 numbers.
 
+We start calculation with one confidence - medium which is set by default.
 
 ### Effort
 
-Since this approach is going to affect epics mostly and epics are size/xl one more scale of effort is proposed.
+Since this approach is going to affect epics we reuse size labels and compare epics with epics.
 
-1. Violet – requires backend development in more than one team (query processor and viewer back for instance). Requires a PoC for 1-2 sprints before committment and goal clarification. Requires design development. Involves completely new UI section creation that never existed. Or a huge redesign. A lot of uncertainty. Might take up to 12 sprints (half a q).
+1. `size/xl` – requires backend development in more than one team (query processor and viewer back for instance). Requires a PoC for 1-2 sprints before committment and goal clarification. Requires design development. Involves completely new UI section creation that never existed. Or a huge redesign. A lot of uncertainty. Might take up to 12 sprints (half a q).
 	1. Examples: AI assistant.  Enterprise Manager.
-2. Blue – backend development is needed in more than one team, coordination of teams is required. Design is needed, involves new UI forms. UX tests are required. 
+2. `size/l` – backend development is needed in more than one team, coordination of teams is required. Design is needed, involves new UI forms. UX tests are required. 
 	1. Examples: Save queries as CSV, Long running operations, Database view redesign
-3. Cyan – backend development is needed in one team, design is needed, UI development requires research. UI development Is not trivial, can't be done in one sprint
-4. Green – backend is ready or requires trivial change that doesn't involve "merging into stable" procedures and doesn't require new components, no migrations, no performance-critical paths are altered. Design can be done in a sprint or faster. UI development affects one existing form or was done many times before (add new scheme object type).
-5. `size/l`
-6. `size/m`
+3. default value is `size/m` – backend development is needed in one team, design is needed, UI development requires research. UI development Is not trivial, can't be done in one sprint
+4. `size/s` – backend is ready or requires trivial change that doesn't involve "merging into stable" procedures and doesn't require new components, no migrations, no performance-critical paths are altered. Design can be done in a sprint or faster. UI development affects one existing form or was done many times before (add new scheme object type).
 
 On calculation step labels are converted into number of days required:
-	1. Violet:
+	1. `size/xl`:
 		1. 2 backend developers by 30 days = 60 
 		2. 1 designed by 60 days = 30
 		3. 2 UI developers by 60 days = 120
 		4. 60 + 30 + 120 = **210**
 		5. Let's add 50% for high risk tasks
-	2. Blue:
+	2. `size/l`:
 		1. 1 backend developer by 30 days = 30
 		2. 1 UI developer by 60 days = 60
 		3. 1 designer for 30 days = 30
 		4. 30 + 60 + 30 = **120**
-	3. Cyan
+	3. `size/m`
 		1. backend developer by 30 days
 		2. UI developer for 30 days
 		3. Designer for 15 days
 		4. 30 + 30 + 15 = **75**
-	4. Green
+	4. `size/s`
 		1. backend developer for 15 days
 		2. UI developer for 15 days
 		3. Designer for 5 days
@@ -97,7 +96,6 @@ On calculation step labels are converted into number of days required:
 	5. size/xl – **15** days
 	6. size/l – **10** days
 	7. size/m - **5** days
-
 
 ### RICE score
 
@@ -107,3 +105,12 @@ RICE score is calculated for each feature and then features are sorted in descen
 
 ```math
 \text{RICE} = \frac{\text{Reach} \times \text{Impact} \times \text{Confidence}}{\text{Effort}}
+
+
+### Feedback label
+
+Is needed to be considered 
+
+### Roadmap label
+
+Is needed to be considered 
