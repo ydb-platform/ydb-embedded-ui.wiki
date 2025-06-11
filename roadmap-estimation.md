@@ -105,7 +105,7 @@ RICE score is calculated for each feature and then features are sorted in descen
 
 ```math
 \text{RICE} = \frac{\text{Reach} \times \text{Impact} \times \text{Confidence}}{\text{Effort}}
-
+```
 
 ### Feedback label
 
