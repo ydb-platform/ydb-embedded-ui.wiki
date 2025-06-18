@@ -72,13 +72,14 @@ Since this approach is going to affect epics we reuse size labels and compare ep
 4. `size/s` – backend is ready or requires trivial change that doesn't involve "merging into stable" procedures and doesn't require new components, no migrations, no performance-critical paths are altered. Design can be done in a sprint or faster. UI development affects one existing form or was done many times before (add new scheme object type).
 
 On calculation step labels are converted into number of days required:
-	1. `size/xl`:
+```
+	1. size/xl:
 		1. 2 backend developers by 30 days = 60 
 		2. 1 designed by 60 days = 30
 		3. 2 UI developers by 60 days = 120
 		4. 60 + 30 + 120 = **210**
 		5. Let's add 50% for high risk tasks
-	2. `size/l`:
+	2. size/l:
 		1. 1 backend developer by 30 days = 30
 		2. 1 UI developer by 60 days = 60
 		3. 1 designer for 30 days = 30
@@ -88,7 +89,7 @@ On calculation step labels are converted into number of days required:
 		2. UI developer for 30 days
 		3. Designer for 15 days
 		4. 30 + 30 + 15 = **75**
-	4. `size/s`
+	4. size/s
 		1. backend developer for 15 days
 		2. UI developer for 15 days
 		3. Designer for 5 days
@@ -96,6 +97,8 @@ On calculation step labels are converted into number of days required:
 	5. size/xl – **15** days
 	6. size/l – **10** days
 	7. size/m - **5** days
+
+```
 
 ### RICE score
 
