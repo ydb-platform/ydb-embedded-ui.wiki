@@ -32,6 +32,9 @@ We have different tickets:
 	2. "We see 200 cluster admin sessions daily, we guess this health check will be seen by all of them, so reach is 200 users per day"
 3. I propose we consider every feature with medium reach by default and use `reach:high` label for features that are used in the most of user sessions. We use `reach:low` label for features that are going to be used by less than 5 users a week.
 4. Start with one label - `reach:low`.
+5. On calculation step labels could be converted into numbers:  
+   - `reach:medium` (default) -  137.5, 
+   - `reach:low` - 50
 
 ### Impact
 
@@ -46,9 +49,9 @@ We have different tickets:
                 - e.g. immediate column choice application
 3. Technically using labels on issues is proposed. We can new `impact:*`.
 4. On calculation step labels could be converted into numbers: 
-   - `impact:high` - 3, 
-   - `impact:medium` (default) - 1.375, 
-   - `impact:low` - .5
+   - `impact:high` - 300, 
+   - `impact:medium` (default) - 137.5, 
+   - `impact:low` - 50
 5. If Question: Is impact used to prioritize features that will help getting money?
 
 ### Effort
@@ -98,11 +101,11 @@ RICE score is calculated for each feature and then features are sorted in descen
 
 ### prio:high label
 
-+100
+137.5 * 2
 
 ### Roadmap label
 
-+1000
+300 * 2 * 10
 
 ### RICE Score Calculation
 
