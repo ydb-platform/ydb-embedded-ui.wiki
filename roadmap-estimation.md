@@ -45,20 +45,11 @@ We have different tickets:
 	3. Low – almost nothing will change, people who use it won't see
                 - e.g. immediate column choice application
 3. Technically using labels on issues is proposed. We can new `impact:*`.
-4. On calculation step labels could be converted into numbers: `impact:high` - 3, `impact:medium` - 1.375, `impact:low` - .5
+4. On calculation step labels could be converted into numbers: 
+   - `impact:high` - 3, 
+   - `impact:medium` (default) - 1.375, 
+   - `impact:low` - .5
 5. If Question: Is impact used to prioritize features that will help getting money?
-
-### Confidence
-
-We can use `sure`, `high`, `medium` and `low` labels with the following meaning:
-1. Sure means that we have estimated impact and reach by doing an experiment (reach is taken from metrika, impact is from sketch feature deploy, clickable prototype and we know users who were asking for this)
-2. High means we have user requests (more than one) and we did a quick survey that was used to back reach and impact estimation. And we have metrika data
-3. Medium - we have feature requests (more than one real user with a clear use-case, not just a message in chat or one-sentence issue). And we know competitors have similar things.
-4. Low – we have no requests with verified use-cases (or request from one local team or request from one user internally no matter how persistent they are), we have no metrika data it's just our gut feeling. Or we were enforced to do it without respect.
-
-Technically labels are proposed: `rice:conf:high` etc. On calculation step they are converted to 100,75,50,25 numbers.
-
-We start calculation with one confidence - medium which is set by default.
 
 ### Effort
 
@@ -104,16 +95,19 @@ On calculation step labels are converted into number of days required:
 
 RICE score is calculated for each feature and then features are sorted in descending order by the score. Top features are supposed to bring the most value for the cheapest effort.
 
-### RICE Score Calculation
 
-```math
-\text{RICE} = \frac{\text{Reach} \times \text{Impact} \times \text{Confidence}}{\text{Effort}}
-```
+### prio:high label
 
-### Feedback label
-
-Is needed to be considered 
++1000
 
 ### Roadmap label
 
-Is needed to be considered 
+```math
+\text{roadmap} = \text{size/s} \times \text{impact:high} \times \text{reach:high}
+```
+
+### RICE Score Calculation
+
+```math
+\text{RICE} = \frac{\text{Reach} \times \text{Impact} + \text{Roadmap} + \text{prio:high}}{\text{Effort}}
+```
