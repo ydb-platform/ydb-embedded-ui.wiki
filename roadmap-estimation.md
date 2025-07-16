@@ -98,13 +98,11 @@ RICE score is calculated for each feature and then features are sorted in descen
 
 ### prio:high label
 
-+1000
++100
 
 ### Roadmap label
 
-```math
-\text{roadmap} = \text{size/s} \times \text{impact:high} \times \text{reach:high}
-```
++1000
 
 ### RICE Score Calculation
 
