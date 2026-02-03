@@ -49,6 +49,74 @@ Workflow: https://github.com/ydb-platform/ydb/blob/main/.github/workflows/embedd
 
 ⚠️ Workflow works only with one branch at a time, if you want to update UI in several ydb branches, run workflow for another branch only after update PR is merged.
 
+### Manual UI refresh in YDB
+
+Release branches are protected and sometimes you cannot update them with GitHub action.
+
+1. Create release in ydb-ui (hotfix or normal release)
+2. Create ydb fork
+3. Fetch release branch
+4. Create some file like `update.sh` with script below in ydb root
+5. Write needed version to `TAG` variable in file
+6. Run file with `bash update.sh`
+7. Push changes
+8. Create PR
+
+`update.sh` file
+```
+TAG="v14.1.0-hotfix.1"
+
+ASSET_DIR="monitoring"
+START_POINTER="# GENERATED MONITORING RESOURCES START"
+END_POINTER="# GENERATED MONITORING RESOURCES END"
+WORKING_DIR="./ydb/core/viewer"
+
+# Clone, checkout to needed tag, create new branch
+git clone https://github.com/ydb-platform/ydb-embedded-ui.git
+cd ydb-embedded-ui/
+git checkout $TAG
+
+# Install deps and build
+npm ci
+npm run build:embedded:archive
+
+# Return to ydb main dir
+cd ..
+
+# Prepare files
+cp ./ydb-embedded-ui/embedded-ui.zip .
+unzip embedded-ui.zip
+
+# Setup dirs, move files
+rm -rf $WORKING_DIR/$ASSET_DIR
+mkdir $WORKING_DIR/$ASSET_DIR
+mv -vf embedded-ui/* $WORKING_DIR/$ASSET_DIR
+cd $WORKING_DIR
+
+# List of files in the target directory.
+NEW_RESOURCES=$(find $ASSET_DIR -type f | sort)
+          
+# Current indentation of the start pointer line.
+INDENTATION=$(grep -e "$START_POINTER" ya.make | perl -lane 's/^(\s+)(.*)+$/$1/e; print')
+          
+# Replacing resources list between start and end pointers with saving the current indentation.
+perl -0777 -pi -e "s/\s+$START_POINTER.*$END_POINTER/
+$INDENTATION$START_POINTER
+${INDENTATION}RESOURCE(
+$(echo "$NEW_RESOURCES" | perl -e "while (<>) {chomp; print \"$INDENTATION    \$_ \$_\\n\";}" | sed -E 's/\//\\\//g')
+$INDENTATION)
+$INDENTATION$END_POINTER/s" ya.make
+
+# Commit files
+cd -
+git add ./ydb/core/viewer/*
+git commit -m "build: refresh Embedded UI $TAG"
+
+# Cleanup
+rm -rf ydb-embedded-ui
+rm embedded-ui.zip
+```
+
 ### Check UI version inside YDB
 
 If you have running ydb, you can check version in Embedded UI in Settings -> About
