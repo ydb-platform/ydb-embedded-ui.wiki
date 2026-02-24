@@ -117,6 +117,47 @@ rm -rf ydb-embedded-ui
 rm embedded-ui.zip
 ```
 
+### Manual UI refresh in YDB EM
+
+Build EM UI files with command `npm run build:em:archive`, copy archive to ydb-em directory root.
+
+Run script bellow, checkout to desired branch and commit changes.
+
+```
+ASSET_DIR="ui"
+START_POINTER="# GENERATED UI RESOURCES START"
+END_POINTER="# GENERATED UI RESOURCES END"
+WORKING_DIR="./ydb/ydb/meta/content"
+
+# Prepare files
+unzip embedded-ui.zip
+
+# Setup dirs, move files
+rm -rf $WORKING_DIR/$ASSET_DIR
+mkdir $WORKING_DIR/$ASSET_DIR
+mv -vf embedded-ui/* $WORKING_DIR/$ASSET_DIR
+cd $WORKING_DIR
+
+# List of files in the target directory.
+NEW_RESOURCES=$(find $ASSET_DIR -type f | sort)
+
+# Indentation from the start pointer line
+INDENTATION=$(grep -e "$START_POINTER" ya.make | perl -lane 'print $1 if /^(\s+)/')
+
+# Replacing resources list between start and end pointers. Each line: indent path /content/path
+perl -0777 -pi -e "s/\s+$START_POINTER.*$END_POINTER/
+${INDENTATION}$START_POINTER
+$(echo "$NEW_RESOURCES" | perl -e "while (<>) {chomp; print \"${INDENTATION}\$_ /content/\$_\\n\";}" | sed -E 's/\//\\\//g')
+${INDENTATION}$END_POINTER/s" ya.make
+
+# Stage files
+cd -
+git add $WORKING_DIR
+
+# # Cleanup
+rm -rf ydb-embedded-ui
+```
+
 ### Check UI version inside YDB
 
 If you have running ydb, you can check version in Embedded UI in Settings -> About
