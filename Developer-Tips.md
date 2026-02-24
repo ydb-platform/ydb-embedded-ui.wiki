@@ -119,6 +119,8 @@ rm embedded-ui.zip
 
 ### Manual UI refresh in YDB EM
 
+Process is mostly similar to [Manual UI refresh in YDB](https://github.com/ydb-platform/ydb-embedded-ui/wiki/Developer-Tips#manual-ui-refresh-in-ydb).
+
 Build EM UI files with command `npm run build:em:archive`, copy archive to ydb-em directory root.
 
 Run script bellow, checkout to desired branch and commit changes.
