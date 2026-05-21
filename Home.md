@@ -14,6 +14,7 @@ You can read about YDB UI in the [README.MD](https://github.com/ydb-platform/ydb
 
 1. [DDL Examples](YDB-DDL-Examples)
 2. [Developer Tips](Developer-Tips)
+3. [Dynamic links for cluster and database](Dynamic-links-for-cluster-and-database)
 
 ### Use-cases
 
